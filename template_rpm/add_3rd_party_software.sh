@@ -23,7 +23,7 @@ info ' Installing google-chrome repos'
 # Key Details:
 # - Download: https://dl-ssl.google.com/linux/linux_signing_key.pub
 # - Key ID: Google, Inc. Linux Package Signing Key <linux-packages-keymaster@google.com>
-# - Fingerprint: 4CCA 1EAF 950C EE4A B839 76DC A040 830F 7FAC 5991
+# - Fingerprint: EB4C 1BFD 4F04 2F6D DDCC EC91 7721 F63B D38B 4796
 #
 # sudo rpm --import linux_signing_key.pub
 #
@@ -38,9 +38,10 @@ install -m 0644 "${TEMPLATE_CONTENT_DIR}/3rd_party_software/google-linux_signing
 cat << EOF > "${INSTALL_DIR}/etc/yum.repos.d/google-chrome.repo"
 [google-chrome]
 name=google-chrome - \$basearch
-baseurl=http://dl.google.com/linux/chrome/rpm/stable/\$basearch
+baseurl=https://dl.google.com/linux/chrome/rpm/stable/\$basearch
 enabled=1
 gpgcheck=1
+repo_gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/google-linux_signing_key.pub
 EOF
 chmod 644 "${INSTALL_DIR}/etc/yum.repos.d/google-chrome.repo"
