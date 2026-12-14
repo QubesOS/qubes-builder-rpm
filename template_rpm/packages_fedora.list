@@ -54,6 +54,7 @@ xterm
 --exclude=qemu-*
 --exclude=rng-tools
 --exclude=sssd
+--exclude=systemd-networkd
 --exclude=unoconv
 --exclude=vinagre
 --exclude=xorg-x11-drv-nouveau
