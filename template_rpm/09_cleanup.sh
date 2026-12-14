@@ -56,6 +56,12 @@ truncate --no-create --size=0 "${INSTALL_DIR}"/var/log/dnf.*
 
 if containsFlavor selinux; then
     sed -i -- 's/^SELINUX=\(disabled\|permissive\)/SELINUX=enforcing/' "$INSTALL_DIR/etc/selinux/config"
+    echo 'selinux=1' > "$TEMPLATE_CONF"
+fi
+
+# The policy can also come in as a dependency (e.g. in minimal templates).
+# Unlabelled, the first boot with the in-VM kernel relabels and powers off.
+if [ -e "$INSTALL_DIR/etc/selinux/targeted/contexts/files/file_contexts" ]; then
     # shellcheck disable=SC2016
     unshare --mount -- chroot -- "$INSTALL_DIR" /bin/sh -euc 'mount --bind -- / "$2"
         umask 0755
@@ -65,7 +71,6 @@ if containsFlavor selinux; then
         : > /.qubes-relabeled
         rm -f /.autorelabel
         setfiles -r "$2" -- "/etc/selinux/$1/contexts/files/file_contexts" "$2"' sh targeted /mnt
-    echo 'selinux=1' > "$TEMPLATE_CONF"
 fi
 
 exit 0
