@@ -54,8 +54,7 @@ xterm
 --exclude=qemu-*
 --exclude=rng-tools
 --exclude=sssd
+--exclude=systemd-networkd
 --exclude=unoconv
 --exclude=vinagre
---exclude=webkit2gtk3-plugin-process-gtk2
 --exclude=xorg-x11-drv-nouveau
---exclude=yum-utils

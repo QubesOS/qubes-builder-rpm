@@ -37,9 +37,9 @@ xterm
 --exclude=qemu-*
 --exclude=rng-tools
 --exclude=sssd
+--exclude=systemd-networkd
 --exclude=unoconv
 --exclude=vinagre
 --exclude=xfce4-sensors-plugin
 --exclude=xfce4-screensaver
 --exclude=xorg-x11-drv-nouveau
---exclude=yum-utils
